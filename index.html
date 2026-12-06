@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق المسلم: تحميل التطبيق</title>
+<meta name="description" content="رفيق المسلم: تطبيق إسلامي شامل للأندرويد، مواقيت الصلاة والأذان، المصحف بالتجويد والتفسير، الأذكار والمسبحة، والمكتبة. مجاني، بدون إعلانات، وبدون حساب.">
+<meta property="og:title" content="رفيق المسلم: تحميل التطبيق">
+<meta property="og:description" content="مواقيت الصلاة والأذان، المصحف، الأذكار، والمكتبة في تطبيق واحد. مجاني وبدون إعلانات.">
+<meta property="og:image" content="imgw/ic_launcher.png">
+<link rel="icon" href="imgw/ic_launcher.png">
+<style>
+@font-face{font-family:Cairo;src:url(fonts/Cairo.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{
+  --bg:#080f1e; --bg2:#0c1730; --card:#0f1c36; --card2:#122241;
+  --line:rgba(242,207,122,.22); --gold:#f2cf7a; --gold2:#d9a94a;
+  --txt:#eef3fb; --dim:#a9b8d0; --green:#7be3a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:
+  radial-gradient(1200px 600px at 80% -10%, #12294d 0%, transparent 60%),
+  radial-gradient(900px 500px at 10% 0%, #10203a 0%, transparent 55%),
+  var(--bg);
+  color:var(--txt);font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+/* ---------- hero ---------- */
+header{padding:44px 0 10px;text-align:center}
+.icon{width:104px;height:104px;border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(242,207,122,.28);display:block;margin:0 auto 18px}
+h1{font-family:Amiri,serif;font-size:44px;line-height:1.25;margin:0 0 6px;color:#fff;letter-spacing:.5px}
+.tag{color:var(--gold);font-size:17px;font-weight:700;margin:0 0 14px}
+.tag span+span::before{content:" · "}
+@media(max-width:560px){.tag span{display:block}.tag span+span::before{content:""}}
+.lede{color:var(--dim);font-size:16.5px;max-width:640px;margin:0 auto 26px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(180deg,#f6d98d,#d9a94a);color:#20180a;
+  font-weight:800;font-size:19px;padding:16px 34px;border-radius:16px;box-shadow:0 12px 28px rgba(217,169,74,.28);border:0}
+.cta:hover{filter:brightness(1.05)}
+.cta svg{width:24px;height:24px}
+.meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--dim);font-size:14.5px;margin-top:16px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta b{color:var(--txt);font-weight:700}
+.safe{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--green);font-size:14.5px;font-weight:700}
+/* ---------- sections ---------- */
+section{padding:44px 0}
+h2{font-family:Amiri,serif;font-size:29px;margin:0 0 6px;color:#fff}
+p,li,summary,h2,h3,.card p,.card li{text-wrap:balance}
+.sub{color:var(--dim);margin:0 0 24px;font-size:15.5px;max-width:660px}
+/* screenshots */
+.shots{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{margin:0;flex:0 0 auto;scroll-snap-align:center;width:224px}
+.shots img{width:100%;border-radius:20px;display:block;border:1px solid rgba(242,207,122,.18);
+  box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.shots figcaption{text-align:center;color:var(--dim);font-size:13.5px;margin-top:9px}
+.swipe{display:block;text-align:center;color:var(--gold);font-size:13.5px;margin:0 0 2px}
+@media(min-width:900px){
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:visible;padding:0}
+  .shots figure{width:auto}
+  .swipe{display:none}
+}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:start}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px}
+.card h3{margin:0 0 8px;font-size:18.5px;color:#fff;display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 auto;box-shadow:0 0 0 4px rgba(242,207,122,.14)}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.card ul{margin:8px 0 0;padding-inline-start:18px;color:var(--dim);font-size:15px}
+.card li{margin:4px 0}
+/* perms */
+.perms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.perm{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}
+.perm b{display:block;font-size:15.5px;color:#fff;margin-bottom:2px}
+.perm span{color:var(--dim);font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.steps ol{margin:10px 0 0;padding-inline-start:20px;color:var(--dim);font-size:15px}
+.steps li{margin:6px 0}
+.steps .hint{color:var(--gold);font-size:14px}
+/* verify + faq */
+.verify{background:rgba(242,207,122,.06);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.verify code{display:block;direction:ltr;unicode-bidi:plaintext;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12.5px;color:#ffe6ad;background:rgba(0,0,0,.35);border-radius:10px;padding:10px 12px;margin-top:8px;word-break:break-all}
+details{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;color:#fff;font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--gold);margin-inline-end:8px;font-weight:700}
+details[open] summary::before{content:"−"}
+details p{color:var(--dim);font-size:15px;margin:10px 0 0}
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.07);margin-top:24px;padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14.5px}
+footer .dua{font-family:Amiri,serif;color:var(--gold);font-size:19px;margin-bottom:8px}
+footer .credit{color:#a9b8d0;font-size:14px;line-height:2}
+footer .credit b{color:#e6d5a5;font-weight:700}
+footer .after{margin-top:8px}
+@media(max-width:900px){.perms{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.perms{grid-template-columns:1fr}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:320px;margin:18px auto 0;font-size:14px}
+  .meta span{justify-content:center}
+  h1{font-size:34px}.lede{font-size:15.5px}.cta{font-size:17.5px;padding:15px 26px}
+  .shots figure{width:172px}section{padding:34px 0}
+}
+.card ol{margin:10px 0 0;padding-inline-start:20px;color:var(--dim);font-size:15px}
+.card ol li{margin:5px 0}
+.tour{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.blk{margin-top:12px}
+.blk b{display:block;color:var(--gold);font-size:14.5px;margin-bottom:2px}
+.brands .card ol{font-size:14.6px;margin-top:6px}
+.brands .card{padding:18px 18px 16px}
+@media(max-width:560px){.tour,.brands{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img class="icon" src="imgw/ic_launcher.png" alt="رفيق المسلم">
+  <h1>رفيق المسلم</h1>
+  <p class="tag"><span>مواقيت الصلاة والأذان · المصحف</span><span>الأذكار والمسبحة · المكتبة</span></p>
+  <p class="lede">تطبيق إسلامي شامل للأندرويد: مواقيت الصلاة والأذان، المصحف بالتجويد والتفسير، الأذكار والمسبحة، ومكتبة أحاديث وكتب، كل ده في تطبيق واحد، وشغّال معظم الوقت بدون إنترنت.</p>
+
+  
+  <a class="cta" href="https://github.com/rafiqalmuslim/rafiqalmuslim.github.io/releases/download/v203/rafiq-v203.apk" id="dl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
+    تحميل التطبيق
+  </a>
+
+  <div class="meta">
+    <span>الإصدار <b>٢٠٣</b></span>
+    <span>الحجم <b>٢٥٤&nbsp;ميجا</b></span>
+    <span>أندرويد <b>٨&nbsp;وأحدث</b></span>
+    <span>اللغة <b>عربي</b></span>
+  </div>
+  <div class="safe">مجاني بالكامل · بدون إعلانات · بدون حساب</div>
+  <div style="color:#7d8ba6;font-size:13px;margin-top:8px">آخر إصدار: ٤ ديسمبر ٢٠٢٦</div>
+</header>
+
+<section class="wrap">
+  <h2>لقطات من التطبيق</h2>
+  <p class="sub">كل الصور من داخل التطبيق نفسه.</p>
+  <div class="shots">
+    <figure><img src="imgw/home.webp" alt="الشاشة الرئيسية"><figcaption>الرئيسية</figcaption></figure>
+    <figure><img src="imgw/prayers.webp" alt="مواقيت الصلاة"><figcaption>المواقيت والأذان</figcaption></figure>
+    <figure><img src="imgw/quran50.webp" alt="المصحف"><figcaption>المصحف بالتجويد</figcaption></figure>
+    <figure><img src="imgw/adhkar.webp" alt="الأذكار"><figcaption>الأذكار</figcaption></figure>
+    <figure><img src="imgw/tasbih.webp" alt="المسبحة"><figcaption>المسبحة والأوراد</figcaption></figure>
+    <figure><img src="imgw/qibla.webp" alt="اتجاه القبلة"><figcaption>اتجاه القبلة</figcaption></figure>
+    <figure><img src="imgw/audio.webp" alt="الاستماع"><figcaption>الاستماع والإذاعة</figcaption></figure>
+    <figure><img src="imgw/library.webp" alt="المكتبة"><figcaption>المكتبة</figcaption></figure>
+  </div>
+  <p class="swipe">اسحب على الصور تشوف الباقي</p>
+</section>
+
+<section class="wrap">
+  <section class="wrap" id="tour">
+  <h2>إيه اللي جوه التطبيق؟</h2>
+  <p class="sub">قسم قسم، زي ما هو جوه البرنامج بالظبط: كل حاجة موجودة، وبتعمل إيه.</p>
+  <div class="grid tour">
+    <div class="card">
+      <h3><i class="dot"></i> الرئيسية: يومك في نظرة</h3>
+      <ul>
+        <li>الصلاة الجاية وعدّاد باقي كام عليها، وتحتها مواقيت اليوم كلها.</li>
+        <li>التاريخ الهجري والميلادي والقبطي، والفصل، والمناسبات.</li>
+        <li>حالة الجو ونصيحة تلبس إيه، وتفاصيل ١٠ أيام قدام.</li>
+        <li>بحث شامل في التطبيق كله من غير ما تدور في الأقسام.</li>
+        <li>سورة الكهف يوم الجمعة، وأذكار الصباح والمساء بضغطة.</li>
+        <li>شريط عاداتك: صليت في المسجد ولا في البيت، ورد القرآن، الصيام، الحديث، صلة الأرحام.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> المواقيت والأذان</h3>
+      <ul>
+        <li>مواقيت اليوم كاملة، وجدول الشهر كله مع تنقّل بين الشهور.</li>
+        <li>الحساب بمدينتك أو بالموقع، وتقدر تعدّل المواقيت يدويًا.</li>
+        <li>الأذان في وقته، وتنبيه قبله، ومنبّه الفجر بصوت ودرجة صوت لوحدهم.</li>
+        <li>تختار الأذان: أذان كامل، أو تكبير فقط، أو تنبيه، أو ملف أذان من موبايلك.</li>
+        <li>كتم الأذان بقلب الموبايل على وشه، واهتزاز مع الأذان.</li>
+        <li>زرار «جرّب الأذان» تسمعه قبل ما تعتمد عليه، وزرار إعادة جدولة التنبيهات.</li>
+        <li>دليل البطارية جوه التطبيق بيقولك تعمل إيه على نوع موبايلك عشان الأذان ما يتأجلش.</li>
+        <li>رمضان: تذكير السحور، وجدول إمساك وإفطار ٣٠ يوم، وتذكير الليالي الوترية.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> القبلة</h3>
+      <ul>
+        <li>بوصلة بالتدرجات، والزاوية من الشمال، والاتجاه بالاسم.</li>
+        <li>المسافة من مكانك للكعبة.</li>
+        <li>معايرة الحسّاس (تحرّك الموبايل على شكل ٨) لما الدقة تبقى ضعيفة.</li>
+        <li>تثبيت الاتجاه، واهتزاز لما تستوي على القبلة.</li>
+        <li>بتتحدد من الـ GPS، مش محتاجة نت.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> المصحف</h3>
+      <ul>
+        <li>المصحف كامل، صفحة صفحة زي المطبوع، بثلاث طبعات: المجوّد الرقمي، والمجوّد، والمصحف الأزرق.</li>
+        <li>تجويد ملوّن.</li>
+        <li>تفسير الميسّر، وابن كثير، و«راحة العين».</li>
+        <li>علامة عند أي آية، ونسخ الآية، ومراجعة.</li>
+        <li>قُرّاء كتير (الحصري، المنشاوي، عبد الباسط، البنا، العفاسي وغيرهم)، وتحميل صوت السورة على الجهاز للاستماع بدون نت.</li>
+        <li>ورد يومي، وتذكير لو ما قرأتش.</li>
+        <li>تقليب الصفحة بمفاتيح الصوت، وشاشة كاملة.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> الأذكار: ١٩ قسمًا</h3>
+      <ul>
+        <li>أذكار الصباح ٣١ ذكرًا، والمساء ٣٠، وبعد الصلاة ١٤، والتسابيح ١٦، والنوم ٢٣، والاستيقاظ ٤.</li>
+        <li>أذكار الصلاة ٤٣، وجوامع الدعاء ١١، وأدعية نبوية ١٠، وأدعية قرآنية ١٩، وأدعية الأنبياء ١١.</li>
+        <li>أذكار الأذان والمسجد والوضوء والمنزل والخلاء والطعام والحج والعمرة، ودعاء ختم القرآن.</li>
+        <li>عدّاد لكل ذكر.</li>
+        <li>تذكير الصباح والمساء لو ما أتممتهم، بالتوقيت اللي تحدده.</li>
+        <li>حجم الخط ولونه.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> المسبحة</h3>
+      <ul>
+        <li>عدّاد كبير، والهدف ٣٣ أو ٩٩ أو ١٠٠ أو حر.</li>
+        <li>أشكال للمسبحة، واهتزاز عند العد.</li>
+        <li>إجمالي اليوم.</li>
+        <li>أوراد جاهزة (٢٠ ذكرًا)، وتقدر تضيف وردك إنت.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> المكتبة: أكتر من ٢٠ كتابًا</h3>
+      <ul>
+        <li>الصحيحان، والسنن الأربعة، والموطأ، والدارمي، ومسند أحمد، والأربعون النووية.</li>
+        <li>رياض الصالحين، وبلوغ المرام، وفقه السنة، ومنهاج المسلم.</li>
+        <li>تفسير ابن كثير، والبداية والنهاية، وتاريخ الطبري، والكامل في التاريخ، وسير أعلام النبلاء، ومدارج السالكين.</li>
+        <li>الرحيق المختوم، والسيرة النبوية، ومختصر السيرة، وقصص الأنبياء.</li>
+        <li>بحث جوه الكتب، ومحفوظات، ومتابعة القراءة من حيث ما وقفت.</li>
+        <li>دليل العبادات: الطهارة والوضوء ونواقضه والمسح على الخفين، والصلاة وشروطها وفرائضها وسننها ومبطلاتها والجماعة والسفر، والزكاة والصيام والحج.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> الاستماع والإذاعات</h3>
+      <ul>
+        <li>إذاعة القرآن الكريم من القاهرة، بث مباشر.</li>
+        <li>إذاعات قرّاء كتير بث مباشر: إبراهيم الأخضر، والشاطري، والعجمي، والحواشي، وغيرهم.</li>
+        <li>«الشيوخ أونلاين»: تختار القارئ والسورة، تسمع أو تحمّل.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> صلة الأرحام وبطاقات التهنئة</h3>
+      <ul>
+        <li>صلة الأرحام بتفكّرك تتصل بأقاربك: الأب والأم والأخ والأخت والعم والخال والجار وغيرهم.</li>
+        <li>بطاقات تهنئة جاهزة: العيدين، ورمضان، والجمعة، وحج مبرور، والحمد لله على السلامة.</li>
+        <li>تحط صورتك خلفية للبطاقة، وتختار التصميم، وتشاركها صورة على واتساب.</li>
+        <li>صورتك بتفضل على جهازك، ومش بتروح لأي مكان.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> المتابعة: حاسب نفسك</h3>
+      <ul>
+        <li>إحصائية آخر ١٤ يوم.</li>
+        <li>صلواتك في المسجد ولا في البيت، وكل الصلوات.</li>
+        <li>ورد القرآن، والصيام، والحديث، وصلة الأرحام.</li>
+        <li>سجل يوم بيوم تعرف إنت فين.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="dot"></i> الودجت والإعدادات</h3>
+      <ul>
+        <li>ثلاث ودجتات للشاشة الرئيسية: بطاقة الرئيسية، والساعة والصلاة، واليوم والتاريخ.</li>
+        <li>عرض ضيق أو عادي أو عريض، وخلفية شفافة أو نصف شفافة أو معتمة.</li>
+        <li>ألوان وخط، ووضع ليلي، ووضع رمضان والأضحى بيغيّر الشكل تلقائيًا.</li>
+        <li>أرقام هندية أو عربية، وشكل الساعة.</li>
+        <li>تصحيح التاريخ الهجري يدويًا يوم زيادة أو ناقص، زي دار الإفتاء.</li>
+        <li>نسخة احتياطية في ملف على موبايلك، واسترجاع منها.</li>
+        <li>صفحة الصلاحيات، وشرح التطبيق بالصور، والمصادر والتراخيص، كلها جوه التطبيق.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>الأذونات: واضحة وبسيطة</h2>
+  <p class="sub">دي الأذونات اللي التطبيق بيطلبها، وكل حاجة شخصية بتتخزن على موبايلك.</p>
+  <div class="perms">
+    <div class="perm"><b>الموقع التقريبي</b><span>لمواقيت الصلاة واتجاه القبلة.</span></div>
+    <div class="perm"><b>الميكروفون</b><span>للتسميع الذكي بس، وبيشتغل لما تختاره.</span></div>
+    <div class="perm"><b>الإشعارات والمنبه</b><span>للأذان والتنبيهات في وقتها، وبتفضل شغالة بعد ما الموبايل يتقفل ويتفتح.</span></div>
+    <div class="perm"><b>الإنترنت</b><span>للطقس والإذاعات والقُرّاء والتفسير.</span></div>
+    <div class="perm"><b>ملفات الصوت</b><span>عشان تختار ملف أذان من موبايلك، وتحمّل التلاوات للاستماع بدون نت.</span></div>
+    <div class="perm"><b>البطارية والاهتزاز</b><span>عشان التنبيه مايتأجلش، والاهتزاز مع الأذان.</span></div>
+  </div>
+  <div class="verify">
+    <b>مفيش إذن للكاميرا ولا لجهات الاتصال، ومفيش تتبّع ولا إعلانات.</b>
+    <p class="sub" style="margin:6px 0 0">تقدر تتأكد إن الملف اللي نزّلته هو نفسه الملف المنشور:</p>
+    <div style="margin-top:10px;color:var(--dim);font-size:14.5px">الحجم: <b style="color:#ffe6ad">253,880,551&nbsp;بايت</b> (حوالي ٢٥٤ ميجا)</div>
+    <code dir="ltr">SHA-256: 3c909585d087fd072007da17b014bf8e3a4abe7ad4a16a607c5e7e39a3c1a534</code>
+  </div>
+</section>
+
+<section class="wrap">
+  <section class="wrap" id="install">
+  <h2>إزاي تثبّته على أي موبايل</h2>
+  <p class="sub">التطبيق مش على جوجل بلاي، فالموبايل هيحذّرك أول مرة. ده طبيعي، وكمّل عادي.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3><i class="dot"></i> الخطوات الأساسية</h3>
+    <ol>
+      <li>نزّل الملف من الزر اللي فوق.</li>
+      <li>افتح الملف من الإشعار، أو من مدير الملفات ← مجلد «التنزيلات» (Download).</li>
+      <li>لو ظهر «التثبيت محظور» أو «لأمانك، هاتفك مش مسموح له بتثبيت تطبيقات مجهولة المصدر»، اضغط «الإعدادات» وفعّل السماح للمتصفح أو لمدير الملفات، وبعدين ارجع واضغط «تثبيت».</li>
+      <li>بعد ما يفتح: وافق على الإشعارات، وخلّي البطارية «بدون قيود» أو «غير محسّنة» للتطبيق.</li>
+      <li>من جوه التطبيق: الإعدادات ← الصلاحيات، وهتلاقي شرح لكل إذن محتاجه.</li>
+    </ol>
+  </div>
+
+  <div class="grid brands">
+    <div class="card">
+      <h3><i class="dot"></i> سامسونج</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات ← الثلاث نقط فوق ← «تطبيقات خاصة» أو «الوصول إلى تطبيقات خاصة» ← «تثبيت تطبيقات غير معروفة».</li>
+          <li>اختار المتصفح أو «مدير الملفات» ← فعّل «السماح من هذا المصدر».</li>
+          <li>افتح الملف واضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات ← رفيق المسلم ← البطارية ← «غير مقيّد».</li>
+          <li>نفس الصفحة ← الإشعارات ← خلّيها مسموحة، وفعّل «التنبيهات المنبثقة».</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class="dot"></i> شاومي وريدمي (MIUI)</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← الخصوصية والحماية ← «الوصول الخاص» ← «تثبيت تطبيقات غير معروفة».</li>
+          <li>اختار المتصفح أو «الملفات» ← فعّل السماح.</li>
+          <li>افتح الملف واضغط «تثبيت». لو ظهر تحذير «Scan before installing»، كمّل عادي.</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات ← إدارة التطبيقات ← رفيق المسلم ← «التشغيل التلقائي» ← فعّل.</li>
+          <li>نفس الصفحة ← «توفير البطارية» ← «بدون قيود».</li>
+          <li>نفس الصفحة ← «صلاحيات أخرى» ← فعّل «عرض النوافذ المنبثقة أثناء تشغيل التطبيق في الخلفية».</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class="dot"></i> أوبو وريلمي (ColorOS)</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات ← «تثبيت التطبيقات» أو «إدارة التطبيقات» ← اختار المتصفح أو «الملفات».</li>
+          <li>فعّل «السماح من هذا المصدر»، وبعدين افتح الملف واضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← البطارية ← «تحسين استخدام البطارية» ← رفيق المسلم ← «السماح بالتشغيل في الخلفية».</li>
+          <li>الإعدادات ← التطبيقات ← «التشغيل التلقائي» ← فعّل رفيق المسلم.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class="dot"></i> هواوي (EMUI)</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← الأمان ← «تثبيت تطبيقات من مصادر خارجية».</li>
+          <li>اختار المتصفح أو «الملفات» ← فعّل السماح، وبعدين افتح الملف واضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← البطارية ← «تشغيل التطبيقات» ← رفيق المسلم ← شيل العلامة من «إدارة تلقائية» وفعّل «تشغيل تلقائي» و«تشغيل في الخلفية».</li>
+          <li>الإعدادات ← التطبيقات ← رفيق المسلم ← «استهلاك الطاقة» ← «إدارة يدويًا».</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class="dot"></i> فيفو (Funtouch)</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات والصلاحيات ← «تثبيت تطبيقات غير معروفة».</li>
+          <li>اختار المتصفح أو «الملفات» ← فعّل السماح، وبعدين افتح الملف واضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← البطارية ← «استهلاك الطاقة في الخلفية» ← رفيق المسلم ← «السماح».</li>
+          <li>من تطبيق «iManager» ← «التشغيل التلقائي» ← فعّل رفيق المسلم.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i class="dot"></i> إنفينكس وتكنو (XOS)</h3>
+      <div class="blk"><b>التثبيت</b>
+        <ol>
+          <li>الإعدادات ← التطبيقات ← «الوصول الخاص» أو «الأمان» ← «تثبيت تطبيقات غير معروفة».</li>
+          <li>اختار المتصفح أو «الملفات» ← فعّل السماح، وبعدين افتح الملف واضغط «تثبيت».</li>
+        </ol>
+      </div>
+      <div class="blk"><b>عشان الأذان يشتغل</b>
+        <ol>
+          <li>الإعدادات ← البطارية ← «تحسين الطاقة» ← رفيق المسلم ← «بدون تحسين».</li>
+          <li>من «Phone Master» أو «مدير الهاتف» ← «التشغيل التلقائي» ← فعّل رفيق المسلم.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="verify" style="margin-top:18px">
+    <b>أسماء القوائم ممكن تختلف شوية حسب نسخة النظام.</b>
+    <p class="sub" style="margin:6px 0 0">لو مش لاقي الاسم زيّه بالظبط، دوّر في الإعدادات على كلمة «مصادر غير معروفة». وأيًا كان نوع الموبايل، الحاجتين اللي بيخلّوا الأذان يشتغل في وقته: البطارية «بدون قيود»، والإشعارات مسموحة.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>أسئلة بتتكرر</h2>
+  <details><summary>التطبيق مجاني فعلاً؟</summary><p>أيوه، مجاني بالكامل، مفيش إعلانات ولا مشتريات جوه التطبيق، ومش بيطلب حساب ولا تسجيل.</p></details>
+  <details><summary>بيشتغل بدون إنترنت؟</summary><p>المصحف والأذكار والمكتبة ومواقيت الصلاة شغالين بدون نت. الإنترنت محتاجينه للطقس والإذاعات والقُرّاء أونلاين وتحميل التلاوات.</p></details>
+  <details><summary>بياخد بياناتي؟</summary><p>لا. كل حاجة بتفضل على موبايلك، ومفيش تتبّع ولا إرسال بياناتك لأي جهة.</p></details>
+  <details><summary>الأذان مش بيشتغل في وقته؟</summary><p>غالبًا الموبايل بيوقف التطبيق عشان البطارية. خلّي البطارية «بدون قيود» من الإعدادات ← التطبيقات ← رفيق المسلم، وسيب الإشعارات مسموحة، وجرّب «تجربة الأذان» من الإعدادات.</p></details>
+  <details><summary>ليه حجم التطبيق كبير؟</summary><p>لأن المصحف وكتب الحديث والتفسير والتلاوات جواه، مش روابط لمواقع. الحجم ده مقابل إنه يشتغل بدون نت.</p></details>
+</section>
+
+<footer>
+  <div class="dua">رفيق المسلم</div>
+  <div class="credit">فكرة وتصميم: <b>أحمد عبدالهادى</b><br>صدقة جارية</div>
+  <div class="after">اللهم اجعله علمًا نافعًا، واجعل عملنا خالصًا لوجهك الكريم.</div>
+</footer>
+
+</body>
+</html>
